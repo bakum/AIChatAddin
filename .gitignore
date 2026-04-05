@@ -1,0 +1,9 @@
+/build/
+/.vscode/
+/.vs/
+/dist/
+/out/
+CMakeUserPresets.json
+CMakeFiles/
+CMakeCache.txt
+*.user
