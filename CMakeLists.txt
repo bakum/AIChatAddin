@@ -1,7 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
 
+# Версия ВК (единственный источник для PROJECT_VERSION и макроса AI_CHAT_ADDIN_VERSION в коде).
+set(AI_CHAT_ADDIN_VERSION "0.1.0")
+
 project(AIChatAddIn
-    VERSION 0.1.0
+    VERSION ${AI_CHAT_ADDIN_VERSION}
     LANGUAGES CXX
     DESCRIPTION "1C native add-in: Gemini multi-turn chat (stub)"
 )
@@ -29,7 +32,7 @@ target_include_directories(AIChatAddIn
 
 target_compile_definitions(AIChatAddIn PRIVATE
     BOOST_ALL_NO_LIB
-    "AI_CHAT_ADDIN_VERSION=\"${PROJECT_VERSION}\"")
+    "AI_CHAT_ADDIN_VERSION=\"${AI_CHAT_ADDIN_VERSION}\"")
 
 if(WIN32)
     target_link_libraries(AIChatAddIn PRIVATE winhttp)
